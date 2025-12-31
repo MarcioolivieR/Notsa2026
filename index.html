@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota2026 | Gerador de Rascunho Fiscal Obrigatório</title>
+    <meta name="description" content="Simulador de Nota Fiscal 2026 com campos obrigatórios: IBS, CBS, Tomador e Prestador.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">NOTA<span>2026</span></div>
+            <p>Rascunho Oficial de Transição Tributária</p>
+        </header>
+
+        <div class="ad-placeholder"><div class="ad-box">Anúncio Topo</div></div>
+
+        <main>
+            <div class="card-input">
+                <div class="section-title">Dados do Prestador (Você)</div>
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label>Nome / Razão Social</label>
+                        <input type="text" id="presNome" class="input-simple" placeholder="Seu nome">
+                    </div>
+                    <div class="input-group">
+                        <label>Seu CPF/CNPJ</label>
+                        <input type="text" id="presDoc" class="input-simple" placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="section-title">Detalhes do Serviço</div>
+                <div class="input-group">
+                    <label>Valor Bruto (R$)</label>
+                    <div class="input-wrapper">
+                        <span>R$</span>
+                        <input type="number" id="valorServico" placeholder="0,00" step="0.01">
+                    </div>
+                </div>
+
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label>Município Prestação</label>
+                        <input type="text" id="municipio" class="input-simple" placeholder="Cidade - UF">
+                    </div>
+                    <div class="input-group">
+                        <label>Cód. Serviço (LC 116)</label>
+                        <input type="text" id="codServico" class="input-simple" placeholder="Ex: 01.01">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Setor / Alíquota</label>
+                    <select id="setor" class="select-moderno">
+                        <option value="1">Serviço Geral (Alíquota Cheia)</option>
+                        <option value="0.4">Saúde e Educação (60% redução)</option>
+                        <option value="0.7">Profissões Regulamentadas (30% redução)</option>
+                    </select>
+                </div>
+
+                <hr class="divider">
+
+                <div class="section-title">Dados do Cliente (Tomador)</div>
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label>Nome do Cliente</label>
+                        <input type="text" id="tomNome" class="input-simple" placeholder="Cliente">
+                    </div>
+                    <div class="input-group">
+                        <label>Documento Cliente</label>
+                        <input type="text" id="tomDoc" class="input-simple" placeholder="CPF/CNPJ">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Descrição (Obs)</label>
+                    <textarea id="obs" class="input-simple" rows="2" placeholder="Descrição dos serviços..."></textarea>
+                </div>
+
+                <button onclick="gerarNota()" class="btn-main">Gerar Rascunho Válido</button>
+            </div>
+
+            <div id="notaFiscal" class="card-result" style="display:none;">
+                <div class="result-header">
+                    <h3>ESPELHO DE NOTA FISCAL</h3>
+                    <span class="badge">TESTE 2026</span>
+                </div>
+                
+                <div id="dadosFiscais" class="info-fiscal">
+                    </div>
+
+                <div class="result-body">
+                    <div class="row"><span>Valor Bruto</span><strong id="resValor"></strong></div>
+                    <div class="row"><span>CBS (0,9% Federal)</span><strong id="resCBS"></strong></div>
+                    <div class="row"><span>IBS (0,1% Est/Mun)</span><strong id="resIBS"></strong></div>
+                    <div class="row total"><span>Retenção Split Payment</span><strong id="resSplit"></strong></div>
+                    
+                    <div class="row final">
+                        <span>Líquido a Receber</span>
+                        <strong id="resLiquido"></strong>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <button class="btn-action btn-wa" onclick="enviarWhatsApp()">WhatsApp</button>
+                    <button class="btn-action btn-pdf" onclick="baixarPDF()">Baixar PDF</button>
+                    <button class="btn-action btn-print" onclick="window.print()">Imprimir</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer-legal">
+            <p>© 2026 Nota2026 - <a href="#">Política de Privacidade</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

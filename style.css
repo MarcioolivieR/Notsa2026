@@ -1,0 +1,32 @@
+:root { --primary: #2563eb; --success: #16a34a; --dark: #0f172a; --bg: #f8fafc; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: var(--bg); padding: 10px; display: flex; justify-content: center; }
+.container { max-width: 550px; width: 100%; }
+
+header { text-align: center; margin-bottom: 20px; }
+.logo { font-weight: 800; font-size: 1.8rem; }
+.logo span { color: var(--primary); }
+
+.ad-placeholder { margin: 15px 0; }
+.ad-box { background: #e2e8f0; height: 90px; display: flex; align-items: center; justify-content: center; border: 1px dashed #94a3b8; border-radius: 8px; font-size: 0.8rem; color: #64748b; }
+
+.card-input { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.section-title { font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 10px; }
+.grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.input-group { margin-bottom: 12px; }
+.input-group label { display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 4px; }
+.input-wrapper { display: flex; border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px; }
+.input-simple, .select-moderno { width: 100%; border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px; font-size: 0.9rem; outline: none; }
+.btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 15px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 5px; }
+.divider { margin: 15px 0; border: 0; border-top: 1px solid #f1f5f9; }
+
+.card-result { background: white; margin-top: 15px; border: 2px solid var(--primary); border-radius: 15px; padding: 20px; }
+.info-fiscal { background: #f1f5f9; padding: 12px; border-radius: 8px; font-size: 0.75rem; line-height: 1.5; margin-bottom: 15px; }
+.row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
+.final { color: var(--success); font-weight: 800; font-size: 1.1rem; border: none; margin-top: 10px; }
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-top: 15px; }
+.btn-action { border: none; padding: 10px; border-radius: 5px; color: white; font-weight: 700; font-size: 0.7rem; cursor: pointer; }
+.btn-wa { background: #22c55e; } .btn-pdf { background: #ef4444; } .btn-print { background: var(--dark); }
+
+@media print { .card-input, .ad-placeholder, .action-grid, header { display: none; } .card-result { border: none; } }
